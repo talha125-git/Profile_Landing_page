@@ -189,20 +189,11 @@
         color: #1f242d;
         box-shadow: 0 0 10px #7cf03d;
       }
-      /* .home-info .btn-sci .sci a {
-        display: inline-flex;
-        padding: 8px;
-        border: 2px solid #7cf03d;
-        border-radius: 50%;
-        font-size: 20px;
-        color: #7cf03d;
-        margin: 0 8px;
-      } */
+
       .home-img .img-box {
         position: relative;
         width: 32vw;
         height: 32vw;
-        /* background: red; */
         border-radius: 50%;
         padding: 5px;
         display: flex;
@@ -239,20 +230,25 @@
         height: 100%;
         border-radius: 50%;
         border: 0.1px solid #1f242d;
-        /* background: slateblue; */
         background: #1f242d;
         display: flex;
         justify-content: center;
         z-index: 1;
         overflow: hidden;
       }
+
+      /* ✅ FIXED: Image fills the full circle */
       .home-img .img-box .img-item img {
-        position: relative;
-        /* top: 30px; */
-        display: block;
-        width: 85%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
         mix-blend-mode: lighten;
       }
+
       .bars-animation {
         position: absolute;
         width: 100%;
@@ -264,7 +260,6 @@
         width: 100%;
         height: 100%;
         background: #1f242d;
-        /* border: 2px solid red; */
         transform: translate(-100%);
         animation: show-bar 0.5s ease-in-out forwards;
         animation-delay: calc(0.1s * var(--i));
@@ -274,6 +269,226 @@
           transform: translate(0%);
         }
       }
+
+      /* ===== RESPONSIVE ===== */
+
+      /* Tablet (max 1024px) */
+      @media (max-width: 1024px) {
+        .navbar {
+          padding: 20px 5%;
+        }
+
+        .home {
+          padding: 80px 5% 0;
+          gap: 30px;
+        }
+
+        .home-info h1 {
+          font-size: 42px;
+        }
+
+        .home-info h2 {
+          font-size: 24px;
+        }
+
+        .home-info p {
+          font-size: 16px;
+        }
+
+        .home-img .img-box {
+          width: 38vw;
+          height: 38vw;
+        }
+      }
+
+      /* Mobile landscape / small tablet (max 768px) */
+      @media (max-width: 768px) {
+        .navbar {
+          padding: 16px 5%;
+        }
+
+        .navbar .logo {
+          font-size: 22px;
+        }
+
+        .navbar ul li {
+          margin-left: 18px;
+        }
+
+        .navbar ul li a {
+          font-size: 15px;
+        }
+
+        .home {
+          flex-direction: column-reverse;
+          justify-content: center;
+          align-items: center;
+          height: auto;
+          min-height: 100vh;
+          padding: 100px 5% 40px;
+          gap: 30px;
+          text-align: center;
+        }
+
+        .home-info .btn-sci {
+          justify-content: center;
+        }
+
+        .home-info h1 {
+          font-size: 36px;
+        }
+
+        .home-info h2 {
+          font-size: 20px;
+        }
+
+        .home-info p {
+          font-size: 15px;
+        }
+
+        .home-img .img-box {
+          width: 55vw;
+          height: 55vw;
+          max-width: 280px;
+          max-height: 280px;
+        }
+      }
+
+      /* Hamburger button */
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 28px;
+        height: 20px;
+        cursor: pointer;
+        z-index: 200;
+        background: none;
+        border: none;
+        padding: 0;
+      }
+      .hamburger span {
+        display: block;
+        width: 100%;
+        height: 2px;
+        background: #7cf03d;
+        border-radius: 2px;
+        transition: transform 0.4s ease, opacity 0.3s ease, width 0.3s ease;
+        transform-origin: center;
+      }
+      /* Animate to X when open */
+      .hamburger.open span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+      }
+      .hamburger.open span:nth-child(2) {
+        opacity: 0;
+        width: 0;
+      }
+      .hamburger.open span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+      }
+
+      /* Mobile menu overlay */
+      .mobile-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        max-width: 300px;
+        height: 100vh;
+        background: #1a1e26;
+        border-left: 1px solid #7cf03d33;
+        z-index: 150;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        transition: right 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+        box-shadow: -5px 0 30px rgba(0,0,0,0.5);
+      }
+      .mobile-menu.open {
+        right: 0;
+      }
+      .mobile-menu ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+        padding: 0;
+      }
+      .mobile-menu ul li a {
+        font-size: 22px;
+        font-weight: 600;
+        color: white;
+        transition: color 0.3s;
+        letter-spacing: 1px;
+      }
+      .mobile-menu ul li a:hover,
+      .mobile-menu ul li.active a {
+        color: #7cf03d;
+      }
+
+      /* Overlay backdrop */
+      .menu-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: 140;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.4s ease;
+      }
+      .menu-backdrop.open {
+        opacity: 1;
+        pointer-events: all;
+      }
+
+      /* Mobile portrait (max 480px) */
+      @media (max-width: 480px) {
+        .navbar ul {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+
+        .home {
+          padding: 80px 6% 40px;
+          gap: 24px;
+        }
+
+        .home-info h1 {
+          font-size: 30px;
+        }
+
+        .home-info h2 {
+          font-size: 17px;
+        }
+
+        .home-info p {
+          font-size: 14px;
+          margin: 8px 0 20px;
+        }
+
+        .btn {
+          padding: 9px 22px;
+          font-size: 14px;
+        }
+
+        .sci a {
+          padding: 6px;
+          font-size: 17px;
+        }
+
+        .home-img .img-box {
+          width: 65vw;
+          height: 65vw;
+          max-width: 240px;
+          max-height: 240px;
+        }
+      }
     </style>
   </head>
 
@@ -281,7 +496,7 @@
     <!-- Navbar -->
 
     <nav class="navbar">
-      <a href="#" class="logo">Portfolio</a>
+      <a href="#" class="logo">JTR-Forever</a>
 
       <ul>
         <li class="active"><a href="#">Home</a></li>
@@ -290,7 +505,25 @@
         <li><a href="#">Service</a></li>
         <li><a href="#">Contact</a></li>
       </ul>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </nav>
+
+    <!-- Mobile slide-in menu -->
+    <div class="menu-backdrop" id="backdrop"></div>
+    <div class="mobile-menu" id="mobileMenu">
+      <ul>
+        <li class="active"><a href="#" class="mobile-link">Home</a></li>
+        <li><a href="#" class="mobile-link">About</a></li>
+        <li><a href="#" class="mobile-link">Portfolio</a></li>
+        <li><a href="#" class="mobile-link">Service</a></li>
+        <li><a href="#" class="mobile-link">Contact</a></li>
+      </ul>
+    </div>
 
     <div class="bars-animation">
       <div class="bar" style="--i: 6"></div>
@@ -305,45 +538,75 @@
 
     <section class="home">
       <div class="home-info">
-        <h1>Abdullah Malik</h1>
+        <h1>Abutalha</h1>
         <h2>
           I'm
           <span style="--i: 4" data-text="Studing software engineering"
             >Studing software engineering</span
           >
-          <span style="--i: 3" data-text="student of cecos university"
-            >student of cecos university</span
+          <span style="--i: 3" data-text="Frontend Developer"
+            >Frontend Developer</span
           >
           <span style="--i: 2" data-text="Doing Practice">Doing Practice</span>
-          <span style="--i: 1" data-text="Frontend developer"
-            >Frontend developer</span
+          <span style="--i: 1" data-text="Backend Development"
+            >Backend Development</span
           >
         </h2>
         <p>
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut nulla
-          deleniti eos quod odit deserunt delectus numquam, eaque qui earum
-          consequatur neque doloremque ducimus a voluptate dolores. Ratione,
-          dolore sequi!
+          I'm a MERN Stack developer currently studying at CECOS University, 
+          Peshawar. I work with MongoDB, Express, React, and Node.js, with a 
+          strong focus on building robust backend systems. I'm passionate about
+          turning ideas into real-world web applications through clean code and 
+          continuous learning.
         </p>
 
         <div class="btn-sci">
-          <a href="#" class="btn">Download</a>
+          <a href="#" class="btn">Download CV</a>
 
           <div class="sci">
-            <a href="#"><i class="bx bxl-github"></i></a>
-            <a href="#"><i class="bx bxl-twitter"></i></a>
-            <a href="#"><i class="bx bxl-instagram"></i></a>
-            <a href="#"><i class="bx bxl-linkedin"></i></a>
+            <a href="https://github.com/talha125-git"><i class="bx bxl-github"></i></a>
+            <a href="https://x.com/abutalha125"><i class="bx bxl-twitter"></i></a>
+            <a href="https://www.instagram.com/abutalha.2288/"><i class="bx bxl-instagram"></i></a>
+            <a href="https://www.linkedin.com/in/malik-abutalha-raheem-b89b09354"><i class="bx bxl-linkedin"></i></a>
           </div>
         </div>
       </div>
       <div class="home-img">
         <div class="img-box">
           <div class="img-item">
-            <img src="malik.jpeg" alt="" />
+            <img src="talha_img.jpeg" alt="" />
           </div>
         </div>
       </div>
     </section>
+    <script>
+      const hamburger = document.getElementById('hamburger');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const backdrop = document.getElementById('backdrop');
+
+      function openMenu() {
+        hamburger.classList.add('open');
+        mobileMenu.classList.add('open');
+        backdrop.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeMenu() {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+        backdrop.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      hamburger.addEventListener('click', () => {
+        mobileMenu.classList.contains('open') ? closeMenu() : openMenu();
+      });
+
+      backdrop.addEventListener('click', closeMenu);
+
+      document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', closeMenu);
+      });
+    </script>
   </body>
 </html>
